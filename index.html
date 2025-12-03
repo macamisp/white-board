@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Premium Whiteboard - Draw, Create, Innovate</title>
+    <meta name="description"
+        content="A modern, feature-rich whiteboard application with advanced drawing tools, customizable colors, and premium design.">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-content">
+            <div class="logo">
+                <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect width="32" height="32" rx="8" fill="url(#gradient1)" />
+                    <path d="M8 12L14 18L24 8" stroke="white" stroke-width="2.5" stroke-linecap="round"
+                        stroke-linejoin="round" />
+                    <path d="M8 20L12 24L18 18" stroke="white" stroke-width="2.5" stroke-linecap="round"
+                        stroke-linejoin="round" />
+                    <defs>
+                        <linearGradient id="gradient1" x1="0" y1="0" x2="32" y2="32">
+                            <stop offset="0%" stop-color="#667eea" />
+                            <stop offset="100%" stop-color="#764ba2" />
+                        </linearGradient>
+                    </defs>
+                </svg>
+                <h1>Premium Whiteboard</h1>
+            </div>
+            <div class="header-actions">
+                <button class="btn-secondary" id="clearBtn">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M3 6h18M19 6v14a2 2 0 01-2 2H7a2 2 0 01-2-2V6m3 0V4a2 2 0 012-2h4a2 2 0 012 2v2" />
+                    </svg>
+                    Clear
+                </button>
+                <button class="btn-primary" id="saveBtn">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3" />
+                    </svg>
+                    Save
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Canvas Area -->
+    <main class="canvas-container">
+        <canvas id="whiteboard"></canvas>
+    </main>
+
+    <!-- Floating Toolbar -->
+    <div class="toolbar" id="toolbar">
+        <!-- Tool Selection -->
+        <div class="toolbar-section">
+            <div class="section-label">Tools</div>
+            <div class="tool-grid">
+                <button class="tool-btn active" data-tool="pen" title="Pen">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M12 19l7-7 3 3-7 7-3-3z" />
+                        <path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z" />
+                        <path d="M2 2l7.586 7.586" />
+                    </svg>
+                </button>
+                <button class="tool-btn" data-tool="highlighter" title="Highlighter">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M9 11l-6 6v3h9l3-3" />
+                        <path d="M22 12l-4.6 4.6a2 2 0 01-2.8 0l-5.2-5.2a2 2 0 010-2.8L14 4" />
+                    </svg>
+                </button>
+                <button class="tool-btn" data-tool="eraser" title="Eraser">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M20 20H7L3 16c-1-1-1-2.5 0-3.5l9.5-9.5c1-1 2.5-1 3.5 0l5 5c1 1 1 2.5 0 3.5L13 20" />
+                        <path d="M8.5 13.5l4 4" />
+                    </svg>
+                </button>
+                <button class="tool-btn" data-tool="text" title="Text">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polyline points="4 7 4 4 20 4 20 7" />
+                        <line x1="9" y1="20" x2="15" y2="20" />
+                        <line x1="12" y1="4" x2="12" y2="20" />
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Shapes -->
+        <div class="toolbar-section">
+            <div class="section-label">Shapes</div>
+            <div class="tool-grid">
+                <button class="tool-btn" data-tool="rectangle" title="Rectangle">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="3" y="3" width="18" height="18" rx="2" />
+                    </svg>
+                </button>
+                <button class="tool-btn" data-tool="circle" title="Circle">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="10" />
+                    </svg>
+                </button>
+                <button class="tool-btn" data-tool="line" title="Line">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="5" y1="19" x2="19" y2="5" />
+                    </svg>
+                </button>
+                <button class="tool-btn" data-tool="arrow" title="Arrow">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="5" y1="12" x2="19" y2="12" />
+                        <polyline points="12 5 19 12 12 19" />
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Extra Tools -->
+        <div class="toolbar-section">
+            <div class="section-label">Extra Tools</div>
+            <div class="tool-grid">
+                <button class="tool-btn" data-tool="fill" title="Fill Tool">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path
+                            d="M19 11H5a2 2 0 00-2 2v7a2 2 0 002 2h14a2 2 0 002-2v-7a2 2 0 00-2-2zM7 11V7a5 5 0 0110 0v4" />
+                    </svg>
+                </button>
+                <button class="tool-btn" id="imageUploadBtn" title="Upload Image">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="3" y="3" width="18" height="18" rx="2" ry="2" />
+                        <circle cx="8.5" cy="8.5" r="1.5" />
+                        <polyline points="21 15 16 10 5 21" />
+                    </svg>
+                </button>
+                <button class="tool-btn" id="stickersBtn" title="Stickers">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="10" />
+                        <path d="M8 14s1.5 2 4 2 4-2 4-2" />
+                        <line x1="9" y1="9" x2="9.01" y2="9" />
+                        <line x1="15" y1="9" x2="15.01" y2="9" />
+                    </svg>
+                </button>
+                <button class="tool-btn" id="templatesBtn" title="Templates">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="3" y="3" width="7" height="7" />
+                        <rect x="14" y="3" width="7" height="7" />
+                        <rect x="14" y="14" width="7" height="7" />
+                        <rect x="3" y="14" width="7" height="7" />
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- AI Features -->
+        <div class="toolbar-section ai-section">
+            <div class="section-label">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    style="display: inline; margin-right: 4px;">
+                    <polygon
+                        points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+                </svg>
+                AI Tools
+            </div>
+            <div class="ai-controls">
+                <button class="ai-btn" id="smartShapeBtn" title="AI Shape Recognition">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="3" />
+                        <path d="M12 1v6m0 6v6M1 12h6m6 0h6" />
+                    </svg>
+                    Smart Shape
+                </button>
+                <button class="ai-btn" id="autoCompleteBtn" title="AI Auto-Complete">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polyline points="9 11 12 14 22 4" />
+                        <path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11" />
+                    </svg>
+                    Auto-Complete
+                </button>
+                <button class="ai-btn" id="beautifyBtn" title="AI Beautify Drawing">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polygon
+                            points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+                    </svg>
+                    Beautify
+                </button>
+            </div>
+        </div>
+
+        <!-- Color Palette -->
+        <div class="toolbar-section">
+            <div class="section-label">Colors</div>
+            <div class="color-palette">
+                <button class="color-btn active" data-color="#000000" style="background: #000000;"
+                    title="Black"></button>
+                <button class="color-btn" data-color="#667eea" style="background: #667eea;" title="Purple"></button>
+                <button class="color-btn" data-color="#f093fb" style="background: #f093fb;" title="Pink"></button>
+                <button class="color-btn" data-color="#4facfe" style="background: #4facfe;" title="Blue"></button>
+                <button class="color-btn" data-color="#43e97b" style="background: #43e97b;" title="Green"></button>
+                <button class="color-btn" data-color="#fa709a" style="background: #fa709a;" title="Rose"></button>
+                <button class="color-btn" data-color="#feca57" style="background: #feca57;" title="Yellow"></button>
+                <button class="color-btn" data-color="#ff6348" style="background: #ff6348;" title="Red"></button>
+                <button class="color-btn" data-color="#ffffff" style="background: #ffffff; border: 2px solid #e0e0e0;"
+                    title="White"></button>
+            </div>
+        </div>
+
+        <!-- Brush Size -->
+        <div class="toolbar-section">
+            <div class="section-label">Size: <span id="sizeValue">3</span>px</div>
+            <input type="range" id="brushSize" min="1" max="50" value="3" class="slider">
+        </div>
+
+        <!-- Effects -->
+        <div class="toolbar-section">
+            <div class="section-label">Effects</div>
+            <div class="effect-controls">
+                <label class="toggle-label">
+                    <input type="checkbox" id="particlesToggle" checked>
+                    <span class="toggle-slider"></span>
+                    <span class="toggle-text">Particles</span>
+                </label>
+                <label class="toggle-label">
+                    <input type="checkbox" id="trailToggle">
+                    <span class="toggle-slider"></span>
+                    <span class="toggle-text">Trail Effect</span>
+                </label>
+            </div>
+        </div>
+
+        <!-- History Controls -->
+        <div class="toolbar-section">
+            <div class="section-label">History</div>
+            <div class="tool-grid">
+                <button class="tool-btn" id="undoBtn" title="Undo">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M3 7v6h6" />
+                        <path d="M21 17a9 9 0 00-9-9 9 9 0 00-6 2.3L3 13" />
+                    </svg>
+                </button>
+                <button class="tool-btn" id="redoBtn" title="Redo">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 7v6h-6" />
+                        <path d="M3 17a9 9 0 019-9 9 9 0 016 2.3l3 2.7" />
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Particle Effects Canvas -->
+    <canvas id="particleCanvas"></canvas>
+
+    <!-- Hidden File Input -->
+    <input type="file" id="imageInput" accept="image/*" style="display: none;">
+
+    <!-- Text Input Modal -->
+    <div class="modal" id="textModal">
+        <div class="modal-content">
+            <h2>Add Text</h2>
+            <input type="text" id="textInput" placeholder="Enter your text..." autofocus>
+            <div class="modal-actions">
+                <button class="btn-secondary" id="cancelTextBtn">Cancel</button>
+                <button class="btn-primary" id="addTextBtn">Add</button>
+            </div>
+        </div>
+    </div>
+<!-- Stickers Modal -->
+<div class="modal" id="stickersModal">
+    <div class="modal-content stickers-modal">
+        <h2>Choose a Sticker</h2>
+        <div class="stickers-grid">
+            <button class="sticker-btn" data-sticker="😀">😀</button>
+            <button class="sticker-btn" data-sticker="😍">😍</button>
+            <button class="sticker-btn" data-sticker="🎉">🎉</button>
+            <button class="sticker-btn" data-sticker="⭐">⭐</button>
+            <button class="sticker-btn" data-sticker="❤️">❤️</button>
+            <button class="sticker-btn" data-sticker="👍">👍</button>
+            <button class="sticker-btn" data-sticker="🔥">🔥</button>
+            <button class="sticker-btn" data-sticker="✨">✨</button>
+            <button class="sticker-btn" data-sticker="🚀">🚀</button>
+            <button class="sticker-btn" data-sticker="💡">💡</button>
+            <button class="sticker-btn" data-sticker="🎨">🎨</button>
+            <button class="sticker-btn" data-sticker="🌟">🌟</button>
+        </div>
+        <div class="modal-actions">
+            <button class="btn-secondary" id="closeStickersBtn">Close</button>
+        </div>
+    </div>
+</div>
+
+<!-- Templates Modal -->
+<div class="modal" id="templatesModal">
+    <div class="modal-content templates-modal">
+        <h2>Choose a Template</h2>
+        <div class="templates-grid">
+            <button class="template-btn" data-template="grid">
+                <svg width="60" height="60" viewBox="0 0 60 60">
+                    <defs>
+                        <pattern id="grid" width="10" height="10" patternUnits="userSpaceOnUse">
+                            <path d="M 10 0 L 0 0 0 10" fill="none" stroke="#ddd" stroke-width="0.5" />
+                        </pattern>
+                    </defs>
+                    <rect width="60" height="60" fill="url(#grid)" />
+                </svg>
+                <span>Grid</span>
+            </button>
+            <button class="template-btn" data-template="dots">
+                <svg width="60" height="60" viewBox="0 0 60 60">
+                    <defs>
+                        <pattern id="dots" width="10" height="10" patternUnits="userSpaceOnUse">
+                            <circle cx="5" cy="5" r="1" fill="#ddd" />
+                        </pattern>
+                    </defs>
+                    <rect width="60" height="60" fill="url(#dots)" />
+                </svg>
+                <span>Dots</span>
+            </button>
+            <button class="template-btn" data-template="lines">
+                <svg width="60" height="60" viewBox="0 0 60 60">
+                    <defs>
+                        <pattern id="lines" width="10" height="10" patternUnits="userSpaceOnUse">
+                            <path d="M 0 0 L 0 10" fill="none" stroke="#ddd" stroke-width="0.5" />
+                        </pattern>
+                    </defs>
+                    <rect width="60" height="60" fill="url(#lines)" />
+                </svg>
+                <span>Lines</span>
+            </button>
+            <button class="template-btn" data-template="blank">
+                <svg width="60" height="60" viewBox="0 0 60 60">
+                    <rect width="60" height="60" fill="white" />
+                </svg>
+                <span>Blank</span>
+            </button>
+        </div>
+        <div class="modal-actions">
+            <button class="btn-secondary" id="closeTemplatesBtn">Close</button>
+        </div>
+    </div>
+</div>
+
+<!-- AI Processing Indicator -->
+<div class="ai-indicator" id="aiIndicator">
+    <div class="ai-spinner"></div>
+    <span>AI Processing...</span>
+</div>
+
+
+    <script src="script.js"></script>
+</body>
+
+</html>
